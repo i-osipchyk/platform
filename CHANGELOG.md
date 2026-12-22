@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- docs: the platform checkout moved from `~/dev/platform` to `~/dev/trading/platform`, and
+  projects now live in `~/dev/trading/<venue>/<project>`. Paths in the docs, `copier.yml` and the
+  template (`CLAUDE.md` now points at `~/dev/...` absolutely; the llmkit working-copy hint is
+  `../../platform/llmkit`) follow. No behaviour change, no new tag needed.
 - bootstrap: the Telegram notifier adds the cause to ALARM messages: the latest error lines from
   the failing Lambda's logs (or the failed Step Functions execution's error and cause) and a
   console link. Its role gets read-only `logs:FilterLogEvents` on `/aws/lambda/*` and

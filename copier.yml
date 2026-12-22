@@ -1,8 +1,8 @@
 # New-project template. See docs/new-project.md.
 #
-#   uvx copier copy --trust ~/dev/platform ~/dev/<project-name>        # from the local checkout
-#   uvx copier copy --trust gh:i-osipchyk/platform ~/dev/<project-name> # from GitHub (latest tag)
-#   cd ~/dev/<project-name> && uvx copier update --trust               # pull later template changes
+#   uvx copier copy --trust ~/dev/trading/platform ~/dev/trading/<venue>/<project-name> # from the local checkout
+#   uvx copier copy --trust gh:i-osipchyk/platform ~/dev/trading/<venue>/<project-name> # from GitHub (latest tag)
+#   cd ~/dev/trading/<venue>/<project-name> && uvx copier update --trust               # pull later template changes
 
 _subdirectory: template
 _min_copier_version: "9.0"

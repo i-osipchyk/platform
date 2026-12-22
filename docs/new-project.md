@@ -1,8 +1,8 @@
 # Starting a new project
 
 ```bash
-cd ~/dev
-uvx copier copy --trust ~/dev/platform <project-name>
+cd ~/dev/trading/<venue>   # or wherever the project belongs (~/dev/CLAUDE.md § Layout)
+uvx copier copy --trust ~/dev/trading/platform <project-name>
 # or, once platform is on GitHub (uses the latest tag):
 uvx copier copy --trust gh:i-osipchyk/platform <project-name>
 ```
@@ -52,7 +52,7 @@ Copier asks:
 ## Keeping up with the template
 
 ```bash
-cd ~/dev/<project> && uvx copier update --trust
+cd ~/dev/trading/<venue>/<project> && uvx copier update --trust
 ```
 This re-applies the template at its newest tag using your saved answers, and merges with your
 changes (conflicts show as normal git conflicts). It bumps the `platform_version` pins too.
