@@ -5,7 +5,7 @@ Status and migration plan for the projects that existed before the platform (sca
 
 | Project | Slug | CI | State in S3 | lambda-app module | GH Actions deploy | llmkit |
 |---|---|---|---|---|---|---|
-| gold-tokyo-breakout | `gtb` | ☐ | ✅ (own bucket) | ☐ | ☐ (`scripts/deploy.sh`) | n/a (no LLM) |
+| gold-tokyo-breakout | `gtb` | ✅ | ✅ (`gtb/<env>.tfstate`) | ✅ (+ `data-bucket`) | ✅ (`dev`/`prod` per branch, a deliberate deviation) | n/a (no LLM) |
 | polymarket-bond-hype | `bondhype` | ☐ | ❌ **local state** | ☐ | ☐ (manual) | ☐ (usage discarded) |
 | ags-trading-agentic-system | `ags` | ✅ (`ruff: false`) | ✅ (`ags/live.tfstate`) | ✅ | ✅ (`live` only; first deploy in progress) | ✅ |
 | hermes | `hermes` | ☐ | n/a (local only) | n/a | n/a | ☐ |
@@ -112,6 +112,12 @@ return payload["choices"][0]["message"]["content"]
   repo IMMUTABLE, so switch to the template's SHA-tag deploy in the same step.
 
 ## gold-tokyo-breakout (`gtb`)
+
+**Done (2026-10-13):** state in the shared bucket, `lambda-app` and `data-bucket` modules at v0.1.2,
+CI and deploy through the reusable workflows, cTrader tokens from `/platform/shared/ctrader-*`.
+It deviates on purpose: environments are `dev`/`prod`, one per branch (prod gated by the repo
+variable `PROD_ENABLED`), not `demo`/`live` with promotion (see gtb's `CLAUDE.md`). The steps
+below are kept as the record of how it was planned.
 
 The most mature stack. The platform module was extracted from it, and names already match
 (`gtb-<env>-<fn>`, `gtb-<env>-lambda`, `gtb-<env>-records-<acct>`, schedule group `gtb-<env>`).

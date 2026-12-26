@@ -14,7 +14,7 @@
   don't import it, so the rules no longer apply to every folder under `~/dev/trading`.
   Projects: add the import line (done locally for gtb, btd, ags, bondhype, simple-value-betting,
   hermes).
-- docs: adoption.md covers simple-value-betting (ECS on EC2, own state bucket in eu-central-1,
+- docs: adoption.md marks gtb as migrated, and covers simple-value-betting (ECS on EC2, own state bucket in eu-central-1,
   `polymarket-*` names).
 - bootstrap: the Telegram notifier adds the cause to ALARM messages: the latest error lines from
   the failing Lambda's logs (or the failed Step Functions execution's error and cause) and a
