@@ -42,7 +42,7 @@ needs. You'll need that setup in **every** consuming project.
 ## 2. Push
 
 ```bash
-cd ~/dev/platform
+cd ~/dev/trading/platform
 git remote add origin https://github.com/i-osipchyk/platform.git
 git push -u origin main
 ```

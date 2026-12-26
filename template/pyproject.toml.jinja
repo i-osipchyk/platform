@@ -23,7 +23,7 @@ dev = [
 
 [tool.uv.sources]
 # Pinned to a platform release. To hack on llmkit locally use
-# { path = "../platform/llmkit", editable = true } but don't commit it (Docker can't see it).
+# { path = "../../platform/llmkit", editable = true } but don't commit it (Docker can't see it).
 llmkit = { git = "https://github.com/{{ github_owner }}/platform", subdirectory = "llmkit", tag = "{{ platform_version }}" }
 {%- endif %}
 

@@ -16,7 +16,7 @@ llmkit = { git = "https://github.com/i-osipchyk/platform", subdirectory = "llmki
 ```
 
 While iterating on llmkit itself, point a project at the working copy instead:
-`llmkit = { path = "../platform/llmkit", editable = true }`. Don't commit that, because a Docker build
+`llmkit = { path = "../../platform/llmkit", editable = true }`. Don't commit that, because a Docker build
 can't see outside the project.
 
 ## Use

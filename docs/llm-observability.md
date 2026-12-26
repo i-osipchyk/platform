@@ -37,7 +37,7 @@ Langfuse's legacy ingestion API is retired on 2026-11-16. llmkit uses the OpenTe
 
 **What did each project cost this month (local runs)?**
 ```bash
-uvx --from ~/dev/platform/llmkit llmkit report --since 2026-10-01
+uvx --from ~/dev/trading/platform/llmkit llmkit report --since 2026-10-01
 ```
 
 **…and on AWS?** CloudWatch → Logs Insights, select the log groups `/aws/lambda/*`:

@@ -25,7 +25,7 @@ Needs admin credentials locally (`aws sts get-caller-identity` works) and the re
 # One variable per line: in `export A=x B=$A`, $A is expanded before A is set.
 export AWS_REGION="${AWS_REGION:-eu-west-1}"
 export TF_VAR_region="$AWS_REGION"
-cd ~/dev/platform/bootstrap
+cd ~/dev/trading/platform/bootstrap
 cp terraform.tfvars.example terraform.tfvars      # list projects, set alert_email
 
 # Telegram notifier secrets (the chat that should receive alarms)
