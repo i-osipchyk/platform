@@ -6,9 +6,16 @@
   projects now live in `~/dev/trading/<venue>/<project>`. Paths in the docs, `copier.yml` and the
   template (`CLAUDE.md` now points at `~/dev/...` absolutely; the llmkit working-copy hint is
   `../../platform/llmkit`) follow. No behaviour change, no new tag needed.
-- docs: the shared rules for trading projects moved from `~/dev/CLAUDE.md` into
-  `~/dev/trading/CLAUDE.md`; `~/dev/CLAUDE.md` now keeps only the workspace layout and the
-  never-without-asking rules. References here and in the template follow.
+- docs: the shared project rules moved out of `~/dev/CLAUDE.md`, which now keeps only the
+  workspace layout and the never-without-asking rules.
+- docs: new `docs/project-rules.md` holds the rules for projects on the platform (read-first
+  table, core defaults, precedence). Projects import it from their `CLAUDE.md` with
+  `@~/dev/trading/platform/docs/project-rules.md`, and the template adds that line. Research repos
+  don't import it, so the rules no longer apply to every folder under `~/dev/trading`.
+  Projects: add the import line (done locally for gtb, btd, ags, bondhype, simple-value-betting,
+  hermes).
+- docs: adoption.md covers simple-value-betting (ECS on EC2, own state bucket in eu-central-1,
+  `polymarket-*` names).
 - bootstrap: the Telegram notifier adds the cause to ALARM messages: the latest error lines from
   the failing Lambda's logs (or the failed Step Functions execution's error and cause) and a
   console link. Its role gets read-only `logs:FilterLogEvents` on `/aws/lambda/*` and

@@ -161,5 +161,6 @@ done
 ## Repo hygiene
 
 - Every project has a `CLAUDE.md` holding its commands, layout and domain rules. Shared rules
-  live in `~/dev/trading/CLAUDE.md` and in this repo, so don't copy them into projects.
+  live in `docs/project-rules.md`, which the project's `CLAUDE.md` imports
+  (`@~/dev/trading/platform/docs/project-rules.md`), so don't copy them into projects.
 - Never commit: `.env`, `*.tfstate*`, `tfplan`, `infra/.terraform/`.

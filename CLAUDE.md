@@ -6,7 +6,7 @@ bumps its pin.
 
 ## Layout
 
-- `docs/`: conventions, deployment, llm-observability, new-project, adoption (status of the existing projects), publishing (GitHub repo + releases)
+- `docs/`: project-rules (imported by projects' `CLAUDE.md`), conventions, deployment, llm-observability, new-project, adoption (status of the existing projects), publishing (GitHub repo + releases)
 - `bootstrap/`: account-level Terraform, applied by hand once (state bucket, OIDC, deploy roles, ECR, alarms, budgets)
 - `terraform/modules/{lambda-app,data-bucket}`: project-level modules
 - `.github/workflows/{python-ci,lambda-deploy}.yml`: reusable workflows (`workflow_call`)
@@ -28,7 +28,7 @@ bumps its pin.
   push `main` directly. Pushing the branch still needs the user's go-ahead in the conversation.
 - A change that comes from a problem hit in a real project also updates the doc a future reader
   would look in (usually `docs/deployment.md` § Troubleshooting) and, if it changes how projects
-  work by default, `~/dev/trading/CLAUDE.md`.
+  work by default, `docs/project-rules.md` (imported by every platform project's `CLAUDE.md`).
 - Never push, tag, or move/delete a tag without the user asking in the current conversation.
   Projects pin tags, so a published tag must never change (docs/publishing.md).
 - **Never `terraform apply` bootstrap** without the user asking in the current conversation. It

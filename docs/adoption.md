@@ -9,6 +9,7 @@ Status and migration plan for the projects that existed before the platform (sca
 | polymarket-bond-hype | `bondhype` | ☐ | ❌ **local state** | ☐ | ☐ (manual) | ☐ (usage discarded) |
 | ags-trading-agentic-system | `ags` | ✅ (`ruff: false`) | ✅ (`ags/live.tfstate`) | ✅ | ✅ (`live` only; first deploy in progress) | ✅ |
 | hermes | `hermes` | ☐ | n/a (local only) | n/a | n/a | ☐ |
+| simple-value-betting | none yet | ☐ | ⚠️ own bucket, eu-central-1 | n/a (ECS on EC2) | ⚠️ own workflow + roles | n/a (no LLM) |
 
 Order: **bootstrap** → **bondhype state** (biggest risk) → **llmkit everywhere** (cost
 visibility) → **CI everywhere** (cheap) → **gtb and bondhype onto modules and Actions** → **ags
@@ -190,6 +191,25 @@ from scratch:
 - The **digest's "LLM spend by agent / commodity"** can come from CloudWatch Logs Insights over the
   llmkit lines (`logs:StartQuery` on `/aws/lambda/ags-*`), or from Langfuse's API. Either way it
   shouldn't need a second bookkeeping system.
+
+## simple-value-betting (no slug yet)
+
+Added 2026-12-26; not scanned in depth. Polymarket value-betting models with a collector and a
+trade engine (`src/collector`, `src/trade_engine`), deployed with its own setup:
+- **Compute:** ECS on EC2 (launch template, cluster `polymarket-<env>-cluster`), not Lambda, so
+  `lambda-app` doesn't fit. Keep ECS unless the workload turns out to fit scheduled Lambdas.
+- **State:** S3, but in its own bucket `polymarket-terraform-state-<account>` with the backend
+  region **hard-coded to eu-central-1** and workspaces `dev`/`prod`. The root `terraform.tfstate`
+  is an empty stub (0 resources), safe to delete.
+- **Naming:** `polymarket-<env>-*` and tag `Project = "polymarket-ml"`, so it would collide with
+  any future Polymarket project and doesn't match the deploy role's `<slug>-*` scope.
+- **Deploy:** its own `deploy.yml` (dev branch → dev, main → prod) with role ARNs and the region
+  in repo secrets, not the reusable workflow.
+
+Plan, when this project is touched again: pick a slug (e.g. `svb`), move state to the shared
+bucket (`svb/<env>.tfstate`, `terraform init -migrate-state`), then decide whether renaming
+resources to `svb-*` is worth the replacements (ECS cluster, ECR, S3 data bucket need a careful
+`plan`). CI (`python-ci.yml`) can come first since it touches nothing deployed.
 
 ## hermes (`hermes`)
 

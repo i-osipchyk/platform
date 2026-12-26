@@ -29,7 +29,7 @@ Copier asks:
 ├── .github/workflows/
 │   ├── ci.yml                 # → platform python-ci.yml (ruff, mypy, pytest)
 │   └── deploy.yml             # (lambda) → platform lambda-deploy.yml, demo → live
-├── CLAUDE.md                  # project rules; points back at ~/dev/trading/CLAUDE.md
+├── CLAUDE.md                  # project rules; imports docs/project-rules.md
 ├── Dockerfile                 # (lambda) multi-stage, arm64, from uv.lock
 ├── infra/                     # (lambda) data-bucket + lambda-app modules, env/*.tfvars
 ├── scripts/put_secrets.py     # (lambda) .env → SSM /<slug>/<env>/*
